@@ -1,0 +1,61 @@
+.d-flex{
+    display: flex;
+}
+.flex {
+    display: flex;
+    flex-direction: row;
+}
+
+.photos {
+    width: 600px;
+    height: 600px;
+    display: flex;
+    overflow: hidden;
+}
+
+.photos img {
+    width: 100%;
+    object-fit: contain;
+}
+
+.gallery{
+    display: flex;
+    position: relative;
+}
+.door {
+    width: 600px;
+    height: 600px;
+    display: flex;
+    position: absolute;
+    perspective: 1200px; 
+    transform-style: preserve-3d; 
+}
+
+.door .left, .door .right {
+    position: relative;
+    width: 300px;
+    height: 100%;
+    object-fit: none;
+    transition: transform 1s ease-in-out;
+    backface-visibility: hidden;
+    transform-origin: center center; 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); 
+}
+
+.door .left {
+    object-position: left;
+    transform-origin: left center; 
+}
+
+.door .right {
+    object-position: right;
+    transform-origin: right center; 
+}
+
+.door.open .left {
+    transform: rotateY(-150deg) translateZ(-50px); 
+}
+
+.door.open .right {
+    transform: rotateY(150deg) translateZ(-50px); 
+}
